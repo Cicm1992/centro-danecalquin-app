@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Centro Danecalquin • Sistema de gestión</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell" id="appShell">
+    <button class="mobile-backdrop" id="mobileBackdrop" aria-label="Cerrar menú"></button>
+
+    <aside class="menu" id="sideMenu">
+      <div class="menu-top">
+        <div class="brand">
+          <img src="./assets/logo-centro-danecalquin.png" alt="Logo Centro Danecalquin" class="brand-logo" />
+          <div class="brand-copy">
+            <div class="title">Centro Danecalquin</div>
+            <div class="subtitle">Sistema de gestión</div>
+          </div>
+        </div>
+        <button class="icon-btn collapse-btn" id="btnCollapseMenu" title="Contraer menú" aria-label="Contraer menú">☰</button>
+      </div>
+
+      <div class="menu-scroll">
+        <div class="section">MÓDULOS</div>
+        <button class="navbtn" data-mod="dashboard">Dashboard</button>
+        <button class="navbtn" data-mod="finanzas">Finanzas</button>
+        <button class="navbtn" data-mod="ventas">Ventas</button>
+        <button class="navbtn" data-mod="inventario">Inventario</button>
+        <button class="navbtn" data-mod="movimientos">Movimientos</button>
+        <button class="navbtn" data-mod="agenda">Agenda</button>
+        <button class="navbtn" data-mod="excel">Excel (vista)</button>
+
+        <div class="section">DATOS</div>
+        <button class="navbtn" id="btnExportExcel">Descargar Excel</button>
+        <button class="navbtn" id="btnExportPDF">Descargar PDF</button>
+        <button class="navbtn" id="btnExport">Exportar JSON</button>
+        <button class="navbtn" id="btnImport">Importar JSON</button>
+        <button class="navbtn navbtn-danger" id="btnDataCleaner">Borrar datos…</button>
+        <input id="fileImport" type="file" accept="application/json" hidden />
+
+        <div class="section">AYUDA</div>
+        <div class="hint">
+          <b>Tip:</b> usa el botón <b>Borrar datos…</b> para limpiar toda la base o solo ciertas partes, incluido Excel (vista).
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="btnOpenMenu" title="Mostrar menú" aria-label="Mostrar menú">☰</button>
+          <div class="crumb" id="crumb">Dashboard</div>
+        </div>
+        <div class="top-actions">
+          <span class="status" id="saveStatus">Guardado</span>
+        </div>
+      </header>
+
+      <section id="contenido" class="content"></section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="dataCleanerModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Borrar datos de la aplicación</h3>
+          <div class="small">Elige exactamente qué quieres borrar. También puedes usar el botón <b>Vaciar Excel (vista)</b> dentro del módulo Excel.</div>
+        </div>
+        <button class="icon-btn" id="btnCloseDataCleaner" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="danger-note">
+        Esta acción elimina datos guardados en este equipo. El archivo Excel original de tu computador no se modifica.
+      </div>
+
+      <div class="cleaner-grid">
+        <label class="check-card"><input type="checkbox" id="wipe_finanzas"> <span>Finanzas</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_ventas"> <span>Ventas</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_inventario"> <span>Inventario</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_movimientos"> <span>Movimientos</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_agenda"> <span>Agenda</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_agenda_settings"> <span>Configuración de agenda</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_excel_base"> <span>Excel (vista): edición del Excel base</span></label>
+        <label class="check-card"><input type="checkbox" id="wipe_excel_upload"> <span>Excel (vista): Excel cargado y sus ediciones</span></label>
+      </div>
+
+      <div class="toolbar modal-toolbar">
+        <button class="btn" id="btnSelectAllData">Seleccionar todo</button>
+        <button class="btn" id="btnClearAllDataChecks">Quitar selección</button>
+        <button class="btn danger" id="btnWipeAllNow">Borrar toda la base de datos</button>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="btnCancelDataCleaner">Cancelar</button>
+        <button class="btn danger" id="btnConfirmDataCleaner">Borrar seleccionados</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+  <script src="modules/dashboard.js"></script>
+  <script src="modules/finanzas.js"></script>
+  <script src="modules/ventas.js"></script>
+  <script src="modules/inventario.js"></script>
+  <script src="modules/movimientos.js"></script>
+  <script src="modules/agenda.js"></script>
+  <script src="modules/excel.js"></script>
+  <script src="../node_modules/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="../node_modules/jspdf/dist/jspdf.umd.min.js"></script>
+  <script src="../node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

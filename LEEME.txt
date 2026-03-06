@@ -1,0 +1,75 @@
+CENTRO DANECALQUIN - AUTOACTUALIZACION CON GITHUB RELEASES
+=========================================================
+
+Este paquete ya viene preparado para auto-actualizacion en Electron usando GitHub Releases.
+
+QUE FALTA CAMBIAR
+-----------------
+Abre package.json y reemplaza:
+- TU_USUARIO_GITHUB
+- TU_REPO_GITHUB
+
+Ejemplo:
+"publish": [
+  {
+    "provider": "github",
+    "owner": "cristian123",
+    "repo": "centro-danecalquin-app",
+    "releaseType": "release"
+  }
+]
+
+ARCHIVOS YA PREPARADOS
+----------------------
+- main.js: revisa actualizaciones automaticamente al abrir la app
+- package.json: incluye electron-updater y electron-log
+- build.bat: compila localmente y te recuerda como publicar
+
+PRIMERA VEZ
+-----------
+1. Crea un repositorio en GitHub.
+2. Edita package.json con tu usuario y repo.
+3. Instala dependencias:
+   npm install
+4. Compila localmente:
+   npm run dist
+
+PUBLICAR UNA NUEVA VERSION
+--------------------------
+1. Cambia la version en package.json
+   ejemplo: 1.6.0 -> 1.6.1
+2. Ejecuta:
+   npm install
+   npm run release
+
+IMPORTANTE
+----------
+Para publicar desde electron-builder en GitHub normalmente debes autenticarte con un token.
+En Windows CMD puedes hacerlo asi:
+
+set GH_TOKEN=TU_TOKEN_DE_GITHUB
+npm run release
+
+Tambien puedes usar PowerShell:
+
+$env:GH_TOKEN="TU_TOKEN_DE_GITHUB"
+npm run release
+
+QUE SUBE GITHUB RELEASES
+------------------------
+- el instalador .exe
+- latest.yml
+- archivos necesarios para que la app detecte actualizaciones
+
+COMO FUNCIONA EN LA APP
+-----------------------
+- abre la app
+- revisa si hay nueva version
+- si la encuentra, la descarga en segundo plano
+- cuando termina, te ofrece reiniciar para instalar
+
+NOTAS
+-----
+- los datos locales de la app no deberian borrarse por actualizar la aplicacion
+- si el repositorio es privado, la configuracion puede requerir manejo adicional de permisos
+- para un flujo simple, conviene usar un repositorio publico

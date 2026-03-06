@@ -1,0 +1,73 @@
+{
+  "name": "centro-danecalquin",
+  "version": "1.6.0",
+  "description": "Aplicación local de gestión para Centro Danecalquin con auto-actualización preparada para GitHub Releases",
+  "main": "main.js",
+  "author": "OpenAI para Cristian",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "devDependencies": {
+    "electron": "29.4.6",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.organizaemprende.avanzado",
+    "productName": "Centro Danecalquin",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "publisherName": "Centro Danecalquin"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Centro Danecalquin",
+      "displayLanguageSelector": false,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "uninstallDisplayName": "Centro Danecalquin",
+      "artifactName": "Centro-Danecalquin-Setup-${version}.${ext}"
+    },
+    "artifactName": "Centro-Danecalquin-Setup-${version}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Cicm1992",
+        "repo": "centro-danecalquin-app",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "jspdf": "2.5.1",
+    "jspdf-autotable": "3.8.2",
+    "xlsx": "0.18.5",
+    "electron-updater": "6.3.9",
+    "electron-log": "5.2.0"
+  }
+}
